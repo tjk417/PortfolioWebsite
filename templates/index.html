@@ -1,0 +1,89 @@
+{#- Main page template. Data comes from content.yaml via build.py. -#}
+{%- macro project_card(p) -%}
+<article class="project">
+  <h3>{{ p.title }}</h3>
+  <p>{{ p.description }}</p>
+  {%- if p.tech %}
+  <ul class="tags">
+    {%- for t in p.tech %}
+    <li>{{ t }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- if p.repo %}
+  <a href="{{ p.repo }}">View on GitHub →</a>
+  {%- endif %}
+</article>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="static/style.css">
+  <script>
+    // Apply the saved theme before the page paints (prevents a flash of the wrong theme).
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script src="static/theme.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">{{ intro.name }}</span>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+
+  <main>
+    <section id="intro">
+      <h1>{{ intro.name }}</h1>
+      <p class="tagline">{{ intro.tagline }}</p>
+      <p>{{ intro.blurb }}</p>
+    </section>
+
+    <section id="now">
+      <h2>Currently working on</h2>
+      <p>{{ currently_working_on.text }}</p>
+      <p class="muted">Updated
+        <time datetime="{{ currently_working_on.updated.isoformat() }}">
+          {{- currently_working_on.updated.strftime("%B %d, %Y") -}}
+        </time>
+      </p>
+    </section>
+
+    <section id="top-projects">
+      <h2>Top projects</h2>
+      {%- for p in projects | selectattr("featured") %}
+      {{ project_card(p) }}
+      {%- endfor %}
+    </section>
+
+    <section id="all-projects">
+      <h2>All projects</h2>
+      {%- for p in projects %}
+      {{ project_card(p) }}
+      {%- endfor %}
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>{{ about }}</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul>
+        {%- for c in contact %}
+        <li><a href="{{ c.url }}">{{ c.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="muted">Built {{ build_time }}</footer>
+</body>
+</html>
