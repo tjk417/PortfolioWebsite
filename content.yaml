@@ -1,0 +1,42 @@
+# All site content lives here. build.py reads this file and fills in the templates.
+
+site:
+  title: "Your Name"
+  description: "SRE / DevOps engineer building reliable systems."
+
+intro:
+  name: "Your Name"
+  tagline: "I build and run reliable infrastructure."
+  blurb: >
+    A short paragraph about who you are and what you do.
+    This can span multiple lines; YAML joins them into one.
+
+currently_working_on:
+  text: "Building this site as a full DevOps project: Terraform, AWS, CI/CD, monitoring."
+  updated: 2026-12-03
+
+# One list of projects. featured: true marks the Top 5.
+projects:
+  - title: "Portfolio Website"
+    description: "Static site generated with Python + Jinja2, deployed to S3/CloudFront via Terraform and GitHub Actions."
+    tech: [Python, Jinja2, Terraform, AWS, GitHub Actions]
+    repo: "https://github.com/tjk417/PortfolioWebsite"
+    featured: true
+
+  - title: "Example Project Two"
+    description: "One or two sentences on what it does and why it matters."
+    tech: [Bash, Docker]
+    repo: "https://github.com/tjk417/example"
+    featured: false
+
+about: >
+  A longer paragraph about your background, interests, and what kind
+  of work you're looking for.
+
+contact:
+  - label: "Email"
+    url: "mailto:you@example.com"
+  - label: "GitHub"
+    url: "https://github.com/tjk417"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/yourprofile"
