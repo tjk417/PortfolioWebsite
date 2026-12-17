@@ -1,0 +1,95 @@
+{#- Main page template. Data comes from content.yaml via build.py. -#}
+{%- macro project_card(p) -%}
+{#- The whole tile is one link. It goes to the live project (url) if there is one, otherwise the GitHub repo. -#}
+{%- set link = p.url if p.url is defined else p.repo -%}
+<a class="project" href="{{ link }}">
+  <div class="project-media">
+    {%- if p.image is defined %}
+    <img src="static/images/{{ p.image }}" alt="Screenshot of {{ p.title }}" loading="lazy">
+    {%- else %}
+    {#- No image yet: show a placeholder tile with the project's name. -#}
+    <div class="project-placeholder"><span>{{ p.title }}</span></div>
+    {%- endif %}
+  </div>
+  {#- Info panel: slides up on hover (always visible on touch screens). -#}
+  <div class="project-info">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description }}</p>
+    {%- if p.tech is defined %}
+    <ul class="tags">
+      {%- for t in p.tech %}
+      <li>{{ t }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <span class="project-cta">View project →</span>
+  </div>
+</a>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="static/style.css">
+  <script>
+    // Apply the saved theme before the page paints (prevents a flash of the wrong theme).
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script src="static/theme.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">{{ intro.name }}</span>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+
+  <main>
+    {#- Each <section class="block"> fills the whole screen. -#}
+    <section id="intro" class="block hero">
+      <div class="inner">
+        <h1>{{ intro.name }}</h1>
+        <p class="tagline">{{ intro.tagline }}</p>
+        <p class="blurb">{{ intro.blurb }}</p>
+        <a class="scroll-hint" href="#projects">See my work ↓</a>
+      </div>
+    </section>
+
+    {#- Projects fill the whole section edge to edge: no padding, no gaps. -#}
+    <section id="projects" class="projects-full">
+      {#- Heading is hidden visually but still read out by screen readers. -#}
+      <h2 class="visually-hidden">Projects</h2>
+      <div class="project-grid">
+        {%- for p in projects %}
+        {{ project_card(p) }}
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <div class="inner narrow">
+        <h2>About</h2>
+        <p>{{ about }}</p>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <div class="inner narrow">
+        <h2>Contact</h2>
+        <ul class="contact-links">
+          {%- for c in contact %}
+          <li><a href="{{ c.url }}">{{ c.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">Built {{ build_time }}</footer>
+</body>
+</html>

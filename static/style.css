@@ -2,6 +2,7 @@
 /* Light theme is the default. */
 :root {
   --bg: #fafafa;
+  --bg-alt: #f0f0f3;   /* every other section, so blocks are distinct */
   --text: #1a1a1a;
   --muted: #666;
   --card: #fff;
@@ -13,9 +14,10 @@
 /* Dark theme when chosen with the button... */
 :root[data-theme="dark"] {
   --bg: #121212;
+  --bg-alt: #181818;
   --text: #e8e8e8;
   --muted: #9a9a9a;
-  --card: #1c1c1c;
+  --card: #1f1f1f;
   --border: #2e2e2e;
   --accent: #60a5fa;
   --tag-bg: #1e293b;
@@ -25,9 +27,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #121212;
+    --bg-alt: #181818;
     --text: #e8e8e8;
     --muted: #9a9a9a;
-    --card: #1c1c1c;
+    --card: #1f1f1f;
     --border: #2e2e2e;
     --accent: #60a5fa;
     --tag-bg: #1e293b;
@@ -36,6 +39,8 @@
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -47,28 +52,23 @@ body {
 
 a { color: var(--accent); }
 
-main {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 1.25rem 3rem;
-}
-
-section { margin-top: 3rem; }
-
-h1 { font-size: 2.25rem; margin: 0 0 0.25rem; }
-h2 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+h2 { font-size: 2rem; margin: 0 0 2rem; }
 
 .muted { color: var(--muted); font-size: 0.9rem; }
-.tagline { font-size: 1.15rem; color: var(--muted); margin-top: 0; }
 
-/* ---------- Header ---------- */
+/* ---------- Header (stays at the top while scrolling) ---------- */
 .topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
+  padding: 1rem 2rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .logo { font-weight: 600; }
@@ -83,17 +83,117 @@ h2 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom:
   cursor: pointer;
 }
 
-/* ---------- Project cards ---------- */
-.project {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
+/* ---------- Full-screen blocks ---------- */
+.block {
+  min-height: 100vh;
+  min-height: 100svh;   /* accounts for mobile browser toolbars */
+  display: flex;
+  align-items: center;  /* centers content vertically */
+  padding: 6rem 2rem 4rem;
 }
 
-.project h3 { margin: 0 0 0.25rem; }
-.project p { margin: 0 0 0.75rem; }
+/* Alternate backgrounds so each block reads as its own section. */
+.block:nth-of-type(even) { background: var(--bg-alt); }
+
+.inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.inner.narrow { max-width: 720px; }
+
+/* ---------- Intro (hero) ---------- */
+.hero h1 {
+  font-size: clamp(3rem, 9vw, 6rem);  /* scales with screen width */
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.tagline { font-size: 1.4rem; color: var(--muted); margin: 0 0 1.5rem; }
+.blurb { max-width: 40rem; font-size: 1.1rem; }
+
+.scroll-hint {
+  display: inline-block;
+  margin-top: 2rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ---------- Projects: full-screen columns, edge to edge ---------- */
+.projects-full {
+  height: 100vh;
+  height: 100svh;       /* accounts for mobile browser toolbars */
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100%;
+  /* no gap: columns sit directly against each other */
+}
+
+/* Each column is a link. */
+.project {
+  position: relative;
+  display: block;
+  overflow: hidden;            /* keeps the zoomed image inside the column */
+  color: #fff;
+  text-decoration: none;
+  transition: filter 0.4s ease;
+}
+
+/* The image (or placeholder) fills the column. */
+.project-media,
+.project-media img,
+.project-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.project-media img {
+  display: block;
+  object-fit: cover;           /* crops to fill without stretching */
+  transition: transform 0.6s ease;
+}
+
+/* Placeholder until you add an image. Each column gets its own shade so they stay distinct without borders. */
+.project-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(160deg, #1e3a8a, #0f172a);
+  transition: transform 0.6s ease;
+}
+.project:nth-child(3n + 2) .project-placeholder { background: linear-gradient(160deg, #1d4ed8, #172554); }
+.project:nth-child(3n + 3) .project-placeholder { background: linear-gradient(160deg, #2563eb, #1e3a8a); }
+
+/* The placeholder shows the project name, but only on mouse devices (see below),
+   because touch screens already show the info panel with the name. */
+.project-placeholder span {
+  display: none;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: opacity 0.3s ease;
+}
+
+/* Info panel over the bottom of the column, on a dark fade so text is readable on any image. */
+.project-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 6rem 2rem 2.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.55) 60%, transparent);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.project-info h3 { margin: 0 0 0.5rem; font-size: 1.6rem; }
+.project-info p { margin: 0 0 1rem; opacity: 0.9; max-width: 28rem; }
+
+.project-cta { font-weight: 600; }
 
 .tags {
   display: flex;
@@ -101,20 +201,126 @@ h2 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom:
   gap: 0.4rem;
   list-style: none;
   padding: 0;
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
 }
 
 .tags li {
-  background: var(--tag-bg);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   padding: 0.1rem 0.6rem;
   font-size: 0.8rem;
 }
 
-/* ---------- Contact & footer ---------- */
-#contact ul { list-style: none; padding: 0; display: flex; gap: 1.25rem; }
+/* ---- Hover / keyboard focus: zoom the image, reveal the info, dim the other columns ---- */
+.project:hover .project-media img,
+.project:hover .project-placeholder,
+.project:focus-visible .project-media img,
+.project:focus-visible .project-placeholder {
+  transform: scale(1.05);
+}
 
+.project-grid:hover .project:not(:hover) { filter: brightness(0.55); }
+
+.project:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* On devices with a mouse, hide the info until hover. Touch screens can't hover, so they always see it. */
+@media (hover: hover) {
+  .project-placeholder span { display: block; }
+  .project:hover .project-placeholder span,
+  .project:focus-visible .project-placeholder span { opacity: 0; }
+
+  .project-info {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  .project:hover .project-info,
+  .project:focus-visible .project-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect the system "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  .project,
+  .project-media img,
+  .project-placeholder,
+  .project-info { transition: none; }
+  .project:hover .project-media img,
+  .project:hover .project-placeholder { transform: none; }
+}
+
+/* Hidden on screen, still available to screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- About & contact ---------- */
+#about p { font-size: 1.15rem; }
+
+.contact-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: 1.2rem;
+}
+
+/* ---------- Achievements ---------- */
+.achievement-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 3rem;
+}
+
+.achievement {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+}
+
+.achievement-year {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.achievement h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+
+/* Tablets: two columns. Phones: one. */
+@media (max-width: 900px) {
+  .achievement-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .achievement-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+}
+
+/* ---------- Footer ---------- */
 footer {
   text-align: center;
   padding: 2rem 0;
+}
+
+/* ---------- Smaller screens ---------- */
+/* Narrow screens: stack the projects, each one a tall full-width panel. */
+@media (max-width: 800px) {
+  .projects-full { height: auto; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project { height: 70vh; height: 70svh; }
+}
+
+@media (max-width: 600px) {
+  .block { padding: 5rem 1.25rem 3rem; }
+  .topbar { padding: 0.75rem 1.25rem; }
 }

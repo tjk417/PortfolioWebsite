@@ -1,19 +1,30 @@
 {#- Main page template. Data comes from content.yaml via build.py. -#}
 {%- macro project_card(p) -%}
-<article class="project">
-  <h3>{{ p.title }}</h3>
-  <p>{{ p.description }}</p>
-  {%- if p.tech %}
-  <ul class="tags">
-    {%- for t in p.tech %}
-    <li>{{ t }}</li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
-  {%- if p.repo %}
-  <a href="{{ p.repo }}">View on GitHub →</a>
-  {%- endif %}
-</article>
+{#- The whole tile is one link. It goes to the live project (url) if there is one, otherwise the GitHub repo. -#}
+{%- set link = p.url if p.url is defined else p.repo -%}
+<a class="project" href="{{ link }}">
+  <div class="project-media">
+    {%- if p.image is defined %}
+    <img src="static/images/{{ p.image }}" alt="Screenshot of {{ p.title }}" loading="lazy">
+    {%- else %}
+    {#- No image yet: show a placeholder tile with the project's name. -#}
+    <div class="project-placeholder"><span>{{ p.title }}</span></div>
+    {%- endif %}
+  </div>
+  {#- Info panel: slides up on hover (always visible on touch screens). -#}
+  <div class="project-info">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description }}</p>
+    {%- if p.tech is defined %}
+    <ul class="tags">
+      {%- for t in p.tech %}
+      <li>{{ t }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <span class="project-cta">View project →</span>
+  </div>
+</a>
 {%- endmacro -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -39,48 +50,64 @@
   </header>
 
   <main>
-    <section id="intro">
-      <h1>{{ intro.name }}</h1>
-      <p class="tagline">{{ intro.tagline }}</p>
-      <p>{{ intro.blurb }}</p>
+    {#- Each <section class="block"> fills the whole screen. -#}
+    <section id="intro" class="block hero">
+      <div class="inner">
+        <h1>{{ intro.name }}</h1>
+        <p class="tagline">{{ intro.tagline }}</p>
+        <p class="blurb">{{ intro.blurb }}</p>
+        <a class="scroll-hint" href="#projects">See my work ↓</a>
+      </div>
     </section>
 
-    <section id="now">
-      <h2>Currently working on</h2>
-      <p>{{ currently_working_on.text }}</p>
-      <p class="muted">Updated
-        <time datetime="{{ currently_working_on.updated.isoformat() }}">
-          {{- currently_working_on.updated.strftime("%B %d, %Y") -}}
-        </time>
-      </p>
-    </section>
-
-    <section id="top-projects">
-      <h2>Top projects</h2>
-      {%- for p in projects | selectattr("featured") %}
-      {{ project_card(p) }}
-      {%- endfor %}
-    </section>
-
-    <section id="all-projects">
-      <h2>All projects</h2>
-      {%- for p in projects %}
-      {{ project_card(p) }}
-      {%- endfor %}
-    </section>
-
-    <section id="about">
-      <h2>About</h2>
-      <p>{{ about }}</p>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <ul>
-        {%- for c in contact %}
-        <li><a href="{{ c.url }}">{{ c.label }}</a></li>
+    <section id="about" class="block">
+      <div class="inner narrow">
+        <h2>About Me</h2>
+        {%- for para in about %}
+        <p>{{ para }}</p>
         {%- endfor %}
-      </ul>
+      </div>
+    </section>
+
+    {#- Projects fill the whole section edge to edge: no padding, no gaps. -#}
+    <section id="projects" class="projects-full">
+      {#- Heading is hidden visually but still read out by screen readers. -#}
+      <h2 class="visually-hidden">Projects</h2>
+      <div class="project-grid">
+        {%- for p in projects %}
+        {{ project_card(p) }}
+        {%- endfor %}
+      </div>
+    </section>
+
+    {#- Achievements outside software. Only shown if content.yaml has an achievements list. -#}
+    {%- if achievements is defined %}
+    <section id="achievements" class="block">
+      <div class="inner">
+        <h2>Beyond Code</h2>
+        <ul class="achievement-grid">
+          {%- for a in achievements %}
+          <li class="achievement">
+            {%- if a.year is defined %}
+            <span class="achievement-year">{{ a.year }}</span>
+            {%- endif %}
+            <h3>{{ a.title }}</h3>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section id="contact" class="block">
+      <div class="inner narrow">
+        <h2>Contact</h2>
+        <ul class="contact-links">
+          {%- for c in contact %}
+          <li><a href="{{ c.url }}">{{ c.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
     </section>
   </main>
 

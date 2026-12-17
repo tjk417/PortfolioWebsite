@@ -2,36 +2,54 @@
 
 site:
   title: "Your Name"
-  description: "SRE / DevOps engineer building reliable systems."
+  description: "Personal portfolio of Your Name."
 
 intro:
   name: "Your Name"
-  tagline: "I build and run reliable infrastructure."
+  tagline: "A short line about what you do."
   blurb: >
     A short paragraph about who you are and what you do.
     This can span multiple lines; YAML joins them into one.
 
-currently_working_on:
-  text: "Building this site as a full DevOps project: Terraform, AWS, CI/CD, monitoring."
-  updated: 2026-12-03
-
-# One list of projects. featured: true marks the Top 5.
+# Each project becomes a card in the projects section (three per row on wide screens).
 projects:
+  - title: "DinoAI"
+    description: "AI language-learning companion: chat with an AI partner and get real-time grammar corrections, vocabulary tips and performance scores."
+    tech: [React, Spring Boot, PostgreSQL, Gemini API]
+    repo: "https://github.com/tjk417/DinoAI"
+    image: "dinoai.png"
+
   - title: "Portfolio Website"
-    description: "Static site generated with Python + Jinja2, deployed to S3/CloudFront via Terraform and GitHub Actions."
-    tech: [Python, Jinja2, Terraform, AWS, GitHub Actions]
+    description: "This site: a single page generated with Python and Jinja2."
+    tech: [Python, Jinja2, HTML, CSS]
     repo: "https://github.com/tjk417/PortfolioWebsite"
-    featured: true
 
-  - title: "Example Project Two"
+  - title: "Example Project Three"
     description: "One or two sentences on what it does and why it matters."
-    tech: [Bash, Docker]
+    tech: [Python]
     repo: "https://github.com/tjk417/example"
-    featured: false
 
-about: >
-  A longer paragraph about your background, interests, and what kind
-  of work you're looking for.
+about:
+  - >
+    I'm a Computer Engineering master's student at NYU who likes understanding
+    how things actually work under the hood. That curiosity is what pushed me to
+    study computer engineering, and I've especially enjoyed courses in computer
+    architecture, internet architecture, and operating systems.
+  - >
+    I practice problem solving in C++ on LeetCode because it forces me to think
+    clearly about performance and low-level details. Right now I'm focused on
+    cloud infrastructure, high-performance computing, and the intersection of
+    AI/ML with GPU systems. I'm looking for roles where I can go deep on systems
+    and infrastructure while continuing to learn.
+    
+# Achievements outside software. year is optional.
+achievements:
+  - title: "Winner, Seoul Tennis Championships tournament"
+  - title: "3rd place, KAIAC high school tennis (1st singles)"
+  - title: "Two-time talent show winner (cello)"
+  - title: "Diamond, League of Legends (top 1–3% of 1.77M players)"
+  - title: "Grandmaster, Wild Rift"
+  - title: "Star rank, Fall Guys"
 
 contact:
   - label: "Email"
