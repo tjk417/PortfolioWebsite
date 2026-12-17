@@ -262,15 +262,24 @@ h2 { font-size: 2rem; margin: 0 0 2rem; }
 
 /* ---------- About & contact ---------- */
 #about {
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--bg) 20%, transparent),
-      color-mix(in srgb, var(--bg) 20%, transparent)
-    ),
-    url("images/about.jpg");
-  background-size: cover;          /* scale the photo up until it covers the whole section */
+  text-align: center;
+  color: #fff;
+  background-image: url("images/about.jpg");
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+#about .inner {
+  background: rgba(15, 15, 20, 0.6);   /* dark see-through panel */
+  backdrop-filter: blur(10px);         /* blurs the cubes behind the text */
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+}
+
+#about p {
+  font-size: 1.15rem;
+  line-height: 1.7;
 }
 
 .contact-links {
