@@ -31,16 +31,9 @@ projects:
 
 about:
   - >
-    I'm a Computer Engineering master's student at NYU who likes understanding
-    how things actually work under the hood. That curiosity is what pushed me to
-    study computer engineering, and I've especially enjoyed courses in computer
-    architecture, internet architecture, and operating systems.
+    I'm a Computer Engineering master's student at NYU who likes understanding how things actually work under the hood. That same curiosity that pulled me toward computer architecture, operating systems, and internet architecture is what now draws me to cloud infrastructure and high-performance systems.
   - >
-    I practice problem solving in C++ on LeetCode because it forces me to think
-    clearly about performance and low-level details. Right now I'm focused on
-    cloud infrastructure, high-performance computing, and the intersection of
-    AI/ML with GPU systems. I'm looking for roles where I can go deep on systems
-    and infrastructure while continuing to learn.
+    I practice problem solving in C++ on LeetCode because C++ is my favorite language. Right now I am focused on cloud infrastructure, high-performance computing, and the intersection of AI/ML with GPU systems. I am looking for roles where I can go deep on the systems layer, how large-scale distributed systems are actually built and run, while continuing to learn.
     
 # Achievements outside software. year is optional.
 achievements:

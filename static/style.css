@@ -264,8 +264,8 @@ h2 { font-size: 2rem; margin: 0 0 2rem; }
 #about {
   background-image:
     linear-gradient(
-      color-mix(in srgb, var(--bg) 80%, transparent),
-      color-mix(in srgb, var(--bg) 80%, transparent)
+      color-mix(in srgb, var(--bg) 20%, transparent),
+      color-mix(in srgb, var(--bg) 20%, transparent)
     ),
     url("images/about.jpg");
   background-size: cover;          /* scale the photo up until it covers the whole section */
