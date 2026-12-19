@@ -8,7 +8,7 @@ intro:
   name: "Thomas J. Kim"
   tagline: "MS Computer Engineering @ NYU"
   blurb: >
-    Backend and cloud engineer: building services in Java and deploying them to the cloud.
+    Backend and cloud engineer: building services and deploying them to the cloud.
 
 # Each project becomes a card in the projects section (three per row on wide screens).
 projects:
