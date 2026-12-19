@@ -1,48 +1,69 @@
 # All site content lives here. build.py reads this file and fills in the templates.
 
 site:
-  title: "Your Name"
+  title: "Thomas Jaeho Kim"
   description: "Personal portfolio of Your Name."
 
 intro:
-  name: "Your Name"
-  tagline: "A short line about what you do."
+  name: "Thomas Kim"
+  tagline: "MS Computer Engineering"
   blurb: >
-    A short paragraph about who you are and what you do.
-    This can span multiple lines; YAML joins them into one.
+    Backend and cloud engineer: building services in Java and deploying them to the cloud.
 
 # Each project becomes a card in the projects section (three per row on wide screens).
 projects:
   - title: "DinoAI"
-    description: "AI language-learning companion: chat with an AI partner and get real-time grammar corrections, vocabulary tips and performance scores."
+    description: "Led capstone project (created idea), ranked #1 in the class. An AI language-learning companion: chat with an AI partner for real-time grammar corrections, vocabulary tips and performance scores."
     tech: [React, Spring Boot, PostgreSQL, Gemini API]
     repo: "https://github.com/tjk417/DinoAI"
     image: "dinoai.png"
 
-  - title: "Portfolio Website"
-    description: "This site: a single page generated with Python and Jinja2."
-    tech: [Python, Jinja2, HTML, CSS]
-    repo: "https://github.com/tjk417/PortfolioWebsite"
+  - title: "LaneScope"
+    description: "Minimal, easy-to-use League of Legends matchup analysis powered by the Gemini API and live Riot API data. Dockerized on GCP with GitHub Actions CI/CD and a PostgreSQL cache. 100+ users."
+    tech: [Node.js, Express, Gemini API, PostgreSQL, Docker, GCP]
+    url: "https://www.lanescope.org"
+    # repo: "https://github.com/tjk417/LaneScope"   # adjust or remove if private
+    image: "lanescope.png"
 
-  - title: "Example Project Three"
-    description: "One or two sentences on what it does and why it matters."
-    tech: [Python]
-    repo: "https://github.com/tjk417/example"
+  - title: "TCP from Scratch (In Progress)"
+    description: "My own TCP implementation in user space on Linux: handshake, sequence numbers, retransmission, flow control and sliding windows. Runs over a TUN device and can fetch a real web page through my TCP instead of the kernel's."
+    tech: [C++, Linux, TCP/IP, TUN]
+    status: "In progress"
+    repo: "https://github.com/tjk417/"   # add once it's public
 
 about:
   - >
-    I'm a Computer Engineering master's student at NYU who enjoys understanding how things actually work under the hood. That same curiosity that pulled me toward computer architecture, operating systems, and internet architecture is what now draws me to cloud infrastructure and high-performance systems.
+    I'm a Computer Engineering master's student at NYU who enjoys understanding how things actually work under the hood. That same curiosity that pulled me toward computer architecture, operating systems, and internet architecture is what now draws me to backend development and cloud infrastructure.
   - >
-    I practice problem solving in C++ on LeetCode because C++ is my favorite language. Right now I am focused on cloud infrastructure, high-performance computing, and the intersection of AI/ML with GPU systems. I am looking for roles where I can go deep on the systems layer, how large-scale distributed systems are actually built and run, while continuing to learn.
+    Currently, I am focused on building backend services in Java and deploying them on the cloud, with hands-on experience across AWS, GCP, Docker, and CI/CD. I am looking for backend or cloud infrastructure roles where I can go deep on how large-scale distributed systems are actually built and run, while continuing to learn.
     
-# Achievements outside software. year is optional.
+# Achievements outside software, grouped. image is optional; without it the icon is shown.
 achievements:
-  - title: "Winner, Seoul Tennis Championships tournament"
-  - title: "3rd place, KAIAC high school tennis (1st singles)"
-  - title: "Two-time talent show winner (cello)"
-  - title: "Diamond, League of Legends (top 1–3% of 1.77M players)"
-  - title: "Grandmaster, Wild Rift"
-  - title: "Star rank, Fall Guys"
+  - group: "Gaming"
+    icon: "🎮"
+    items:
+      - "Diamond 💎, League of Legends (NA top 1–3%)"
+      - "S-Rank ⚡, Tetr.io Tetris"
+
+  - group: "Tennis"
+    icon: "🎾"
+    # image: "tennis.jpg"
+    items:
+      - "Champion 🥇, Seoul Tennis Championships"
+      - "3rd place🥉, KAIAC high school tennis (1st singles)"
+      - "Qualified Nationals, Temple University Tennis Club"
+
+  - group: "Music"
+    icon: "🎻"
+    # image: "cello.jpg"
+    items:
+      - "Two-time talent show winner Cello 🥇, Yongsan International School of Seoul (YISS)"
+
+  - group: "Hackathon"
+    icon: "⌨️"
+    # image: "cello.jpg"
+    items:
+      - "Most Creative Project Award 🥇, OwlHacks Hackathon (Temple University)"
 
 contact:
   - label: "Email"

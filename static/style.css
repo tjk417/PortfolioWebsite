@@ -293,25 +293,88 @@ h2 { font-size: 2rem; margin: 0 0 2rem; }
 
 /* ---------- Achievements ---------- */
 .achievement-grid {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem 3rem;
+  gap: 1.5rem;
 }
 
-.achievement {
-  border-left: 3px solid var(--accent);
-  padding-left: 1.25rem;
+.achievement-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.achievement-year {
+.achievement-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* Photo, or a big emoji on a gradient until a photo is added. */
+.achievement-media {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #1e3a8a, #0f172a);
+}
+.achievement-card:nth-child(3n + 2) .achievement-media { background: linear-gradient(160deg, #1d4ed8, #172554); }
+.achievement-card:nth-child(3n + 3) .achievement-media { background: linear-gradient(160deg, #2563eb, #1e3a8a); }
+
+.achievement-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.05em;
+}
+
+.achievement-icon { font-size: 4rem; line-height: 1; }
+
+.achievement-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+.achievement-body h3 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+
+.achievement-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement-body li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.6rem;
+  color: var(--text);
+  opacity: 0.85;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Small accent bullet. */
+.achievement-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-card { transition: none; }
+  .achievement-card:hover { transform: none; }
+}
+
+/* Tablets: two columns. Phones: one. */
+@media (max-width: 900px) {
+  .achievement-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .achievement-grid { grid-template-columns: 1fr; }
 }
 
 .achievement h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }

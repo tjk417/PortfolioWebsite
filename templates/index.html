@@ -80,21 +80,32 @@
       </div>
     </section>
 
-    {#- Achievements outside software. Only shown if content.yaml has an achievements list. -#}
+    {#- Achievements outside software, one card per group. Only shown if content.yaml has achievements. -#}
     {%- if achievements is defined %}
     <section id="achievements" class="block">
       <div class="inner">
         <h2>Beyond Code</h2>
-        <ul class="achievement-grid">
-          {%- for a in achievements %}
-          <li class="achievement">
-            {%- if a.year is defined %}
-            <span class="achievement-year">{{ a.year }}</span>
-            {%- endif %}
-            <h3>{{ a.title }}</h3>
-          </li>
+        <div class="achievement-grid">
+          {%- for g in achievements %}
+          <article class="achievement-card">
+            <div class="achievement-media">
+              {%- if g.image is defined %}
+              <img src="static/images/{{ g.image }}" alt="{{ g.group }}" loading="lazy">
+              {%- else %}
+              <span class="achievement-icon" aria-hidden="true">{{ g.icon }}</span>
+              {%- endif %}
+            </div>
+            <div class="achievement-body">
+              <h3>{{ g.group }}</h3>
+              <ul>
+                {%- for item in g["items"] %}
+                <li>{{ item }}</li>
+                {%- endfor %}
+              </ul>
+            </div>
+          </article>
           {%- endfor %}
-        </ul>
+        </div>
       </div>
     </section>
     {%- endif %}
