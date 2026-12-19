@@ -1,7 +1,7 @@
 # All site content lives here. build.py reads this file and fills in the templates.
 
 site:
-  title: "Thomas Jaeho Kim"
+  title: "Thomas J. Kim"
   description: "Thomas Jaeho Kim – backend and cloud engineer, MS Computer Engineering at NYU"
 
 intro:
@@ -22,7 +22,7 @@ projects:
     description: "Minimal, easy-to-use League of Legends matchup analysis powered by the Gemini API and live Riot API data. Dockerized on GCP with GitHub Actions CI/CD and a PostgreSQL cache. 100+ users."
     tech: [Node.js, Express, Gemini API, PostgreSQL, Docker, GCP]
     url: "https://www.lanescope.org"
-    # repo: "https://github.com/tjk417/LaneScope"   # adjust or remove if private
+    # repo: "https://github.com/tjk417/LaneScope"  
     image: "lanescope.png"
 
   - title: "TCP from Scratch (In Progress)"
@@ -67,7 +67,7 @@ achievements:
 
 contact:
   - label: "Email"
-    url: "mailto:you@example.com"
+    url: "tjk8841@nyu.edu"
   - label: "GitHub"
     url: "https://github.com/tjk417"
   - label: "LinkedIn"
