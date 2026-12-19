@@ -113,6 +113,10 @@
     <section id="contact" class="block">
       <div class="inner narrow">
         <h2>Contact</h2>
+        {%- if contact_note is defined %}
+        <p>{{ contact_note }}</p>
+        {%- endif %}
+        <ul class="contact-links">
         <ul class="contact-links">
           {%- for c in contact %}
           <li><a href="{{ c.url }}">{{ c.label }}</a></li>
