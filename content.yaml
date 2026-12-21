@@ -13,23 +13,23 @@ intro:
 # Each project becomes a card in the projects section (three per row on wide screens).
 projects:
   - title: "DinoAI"
-    description: "Led capstone project (created idea), ranked #1 in the class. An AI language-learning companion: chat with an AI partner for real-time grammar corrections, vocabulary tips and performance scores."
+    description: "Led capstone project (created idea), highest capstone project score in class. An AI language-learning companion: chat with an AI partner for real-time grammar corrections, vocabulary tips and performance scores."
     tech: [React, Spring Boot, PostgreSQL, Gemini API]
     repo: "https://github.com/tjk417/DinoAI"
     image: "dinoai.png"
 
   - title: "LaneScope"
-    description: "Minimal, easy-to-use League of Legends matchup analysis powered by the Gemini API and live Riot API data. Dockerized on GCP with GitHub Actions CI/CD and a PostgreSQL cache. 100+ users."
+    description: "Minimal, easy-to-use League of Legends matchup analysis powered by the Gemini API and live Riot API data. Dockerized on GCP with GitHub Actions CI/CD and a PostgreSQL cache. 200+ users."
     tech: [Node.js, Express, Gemini API, PostgreSQL, Docker, GCP]
     url: "https://www.lanescope.org"
     # repo: "https://github.com/tjk417/LaneScope"  
     image: "lanescope.png"
 
-  - title: "TCP from Scratch (In Progress)"
-    description: "My own TCP implementation in user space on Linux: handshake, sequence numbers, retransmission, flow control and sliding windows. Runs over a TUN device and can fetch a real web page through my TCP instead of the kernel's."
-    tech: [C++, Linux, TCP/IP, TUN]
-    status: "In progress"
-    repo: "https://github.com/tjk417/"   # add once it's public
+  - title: "RK Keyboard Lighting"
+    description: "A Qt6 desktop app for controlling Royal Kludge keyboard LEDs on Ubuntu. It talks to the keyboard over USB HID using VIA lighting commands, with live preview, custom presets and saving settings to the keyboard's memory."
+    tech: [C++, Qt6, hidapi, Linux]
+    repo: "https://github.com/tjk417/Royal-Kludge-UI-Keyboard-for-Ubuntu" 
+    image: "keyboard.jpg"
 
 about:
   - >
