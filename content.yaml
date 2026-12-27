@@ -33,10 +33,9 @@ projects:
 
 about:
   - >
-    I'm a Computer Engineering master's student at NYU who enjoys understanding how things actually work under the hood. That same curiosity that pulled me toward computer architecture, operating systems, and internet architecture is what now draws me to backend development and cloud infrastructure.
+    I'm a Computer Engineering master's student at NYU who enjoys understanding how things actually work under the hood. That same curiosity that pulled me toward computer architecture, operating systems, and low-level systems is what now draws me to high-performance computing, parallel systems, and performance-oriented infrastructure.
   - >
-    Currently, I am focused on building backend services and deploying them on the cloud, with hands-on experience across AWS, GCP, Docker, and CI/CD. I am looking for backend or cloud infrastructure roles where I can go deep on how large-scale distributed systems are actually built and run, while continuing to learn.
-    
+    Currently, I am focused on systems programming (C++/Linux), parallel and GPU computing, and how large-scale compute workloads are built and run efficiently. I have hands-on experience with cloud platforms (AWS, GCP), Docker, and CI/CD, and I’m looking for roles in HPC, AI infrastructure, or cloud/platform engineering where I can go deep on performance, distributed systems, and how things behave at scale.    
 # Achievements outside software, grouped. image is optional; without it the icon is shown.
 achievements:
   - group: "Gaming"
